@@ -39,3 +39,4 @@ jobs:
         run: |
           ls -lahrt
           ls -lahrt common-packages
+          cat common-packages/sample.txt
