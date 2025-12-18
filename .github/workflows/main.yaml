@@ -1,6 +1,6 @@
 name: sample-ci-workflow
 run-name: CI Pipeline
- 
+
 on:
   workflow_dispatch:
   push:
