@@ -24,3 +24,16 @@ jobs:
         with:
           app_id: "2494254"
           private_key: ${{ secrets.APP_PRIVATE_KEY }}
+      
+      - name: Checkout test-2
+        uses: actions/checkout@v5
+        with:
+          repository: AM712308-ABSLAMC/test-2
+          path: common-packages
+          ref: main
+          token: ${{ steps.git_token.outputs.token }}
+
+      - name: Check common-packages folder
+        run: |
+          ls -lahrt
+          ls -lahrt common-packages
