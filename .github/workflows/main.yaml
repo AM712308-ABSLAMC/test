@@ -1,0 +1,26 @@
+name: sample-ci-workflow
+run-name: CI Pipeline
+ 
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  Test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Generate token
+        id: git_token
+        uses: getsentry/action-github-app-token@v3
+        with:
+          app_id: "2494254"
+          private_key: ${{ secrets.APP_PRIVATE_KEY }}
